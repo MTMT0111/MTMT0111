@@ -6,9 +6,21 @@ My work connects mathematical modeling, machine learning, and real-world intelli
 
 ---
 
+## Robotics · ROS 2
+
+What can a robot infer from an incomplete map? When can two robots report a shared task as complete? I explore both questions in simulation, with small tests that can run without Gazebo.
+
+| [TurtleBot3 · Mapping and navigation](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot) | [LCOS-R · Two-rover coordination](https://github.com/MTMT0111/lcosr-lunar-construction-system) |
+| --- | --- |
+| [![TurtleBot3 saved map and frontier groups](https://raw.githubusercontent.com/MTMT0111/ros2-turtlebot3-autonomous-robot/main/docs/frontiers.svg)](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot) | [![Two-rover inspection goal spacing](https://raw.githubusercontent.com/MTMT0111/lcosr-lunar-construction-system/main/docs/spacing.svg)](https://github.com/MTMT0111/lcosr-lunar-construction-system) |
+| A saved map showed zero frontiers. Adjusting one threshold preserved **6,973 unknown cells**, verified cell by cell against Nav2. | The planned inspection poses overlap by **2 cm**. A separate ROS test follows the mission from marker detection to a failed electrical check using simulated arrivals. |
+| [Map analysis](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/my_robot/map_report.py) · [ROS checks](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/actions/workflows/ros.yml) · [中文笔记](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/PORTFOLIO.md) | [Mission test](https://github.com/MTMT0111/lcosr-lunar-construction-system/blob/main/tests/ros_mission_smoke.py) · [ROS checks](https://github.com/MTMT0111/lcosr-lunar-construction-system/actions/workflows/ros.yml) · [中文笔记](https://github.com/MTMT0111/lcosr-lunar-construction-system/blob/main/docs/mission.md) |
+
+---
+
 ## 🔭 Current Focus
 
-- 🤖 ROS2-based autonomous mobile robot simulation and navigation
+- 🤖 ROS 2 mapping, navigation and coordination between mobile robots
 - 🛡 Risk-aware face authentication and adaptive security modeling
 - 💬 LLM-based companion and memory-driven interaction systems
 - 📊 Machine learning for portfolio optimization and mathematical modeling
@@ -27,20 +39,6 @@ My work connects mathematical modeling, machine learning, and real-world intelli
 ---
 
 ## 🚀 Featured Projects
-
-### 🤖 ROS2 TurtleBot3 Autonomous Robot
-
-An end-to-end autonomous mobile robot project based on **ROS2 Humble**, **Gazebo**, **RViz2**, **SLAM**, and **Navigation2**.
-
-- TurtleBot3 simulation environment
-- LiDAR-based obstacle avoidance
-- SLAM mapping workflow
-- Saved-map navigation
-- Python/C++ ROS2 nodes
-
-Repository: [ros2-turtlebot3-autonomous-robot](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot)
-
----
 
 ### 🛡 FaceGuard-Risk: Risk-aware Adaptive Authentication
 
@@ -75,7 +73,6 @@ Repository: [alz-memory-assistant](https://github.com/MTMT0111/alz-memory-assist
 | --- | --- |
 | Zhiyi (知意) | A Windows companion for drafting replies to shared articles and videos. [Online demo](https://mtmt0111.github.io/xingyu/) · [Windows downloads](https://github.com/MTMT0111/xingyu/releases/latest) |
 | Unfinished Office (烂尾事务所) | A pixel-art puzzle game about revisiting and saying goodbye to a project. [Play the browser demo](https://mtmt0111.github.io/unfinished-office-play/) |
-| LCOS-R | A ROS 2 lunar construction simulation with two rovers, task coordination, and quality checks. [Source and launch instructions](https://github.com/MTMT0111/lcosr-lunar-construction-system) |
 
 ---
 
