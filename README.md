@@ -4,17 +4,21 @@ I'm an applied mathematics undergraduate working on mobile robots and interactiv
 
 ## Robotics · ROS 2
 
-Replay TurtleBot3 drives from Gazebo or compare two synthetic rover routes. Both tools run locally with Python, without a ROS installation.
+**How close is a successful arrival?** I ran 18 [TurtleBot3](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot) drives in Gazebo. Nav2 reported success on all of them. Of the 12 using AMCL localization, eight ended more than 3 cm from the goal in the simulated world.
 
-| [Nav2 Run Bench](https://github.com/MTMT0111/nav2-run-bench) | [Rover Clearance](https://github.com/MTMT0111/rover-clearance) |
-| --- | --- |
-| [![Three measured Nav2 trajectories and their endpoint errors on the nine-pillar map](https://raw.githubusercontent.com/MTMT0111/ros2-turtlebot3-autonomous-robot/main/docs/gazebo.svg)](https://github.com/MTMT0111/nav2-run-bench) | [![Direct and detour routes finish at the same point, but the direct path intersects the other rover](https://raw.githubusercontent.com/MTMT0111/rover-clearance/main/docs/comparison.svg)](https://github.com/MTMT0111/rover-clearance) |
-| How close is close enough? On the farthest goal, a tighter XY tolerance cut the observed error from **9.19 to 2.27 cm** at a cost of **2.3 s** in Gazebo. | Can two rovers pass each other? Both routes finish **48 cm** apart. Only the detour keeps the footprints apart at every sampled pose. |
-| [10 cm log](https://github.com/MTMT0111/nav2-run-bench/blob/main/examples/gazebo.jsonl) · [3 cm log](https://github.com/MTMT0111/nav2-run-bench/blob/main/examples/gazebo-3cm.jsonl) · [Humble tests](https://github.com/MTMT0111/nav2-run-bench/actions/workflows/check.yml) · [中文](https://github.com/MTMT0111/nav2-run-bench/blob/main/README.zh-CN.md) | [Geometry](https://github.com/MTMT0111/rover-clearance/blob/main/rover_clearance/geometry.py) · [Replay tests](https://github.com/MTMT0111/rover-clearance/actions/workflows/checks.yml) · [中文](https://github.com/MTMT0111/rover-clearance/blob/main/README.zh-CN.md) |
+[![Endpoint distances for all 18 drives with fixed alignment, AMCL and offset AMCL](https://raw.githubusercontent.com/MTMT0111/ros2-turtlebot3-autonomous-robot/main/docs/endpoint-errors.svg)](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/tree/main/experiments/gazebo/captures)
 
-### Experiments behind the tools
+[Raw pose pairs](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/tree/main/experiments/gazebo/captures) · [Error over time](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/docs/amcl-offset.svg) · [中文实验笔记](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/PORTFOLIO.md)
 
-- [TurtleBot3](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot) · Did reaching the goal preserve the view? On the farthest route, the two endpoint cells had a line of sight to **12 and 17** frontier cells on the saved map. [Protocol](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/tree/main/experiments/gazebo) · [中文笔记](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/PORTFOLIO.md)
+### Replay the experiments in Python
+
+| Project | What the data shows | Try it |
+| --- | --- | --- |
+| [Rover Clearance](https://github.com/MTMT0111/rover-clearance) | Earlier braking kept a 12.05 cm gap but stopped short. Only the detour reached inspection and maintained the 10 cm margin. | [Three Gazebo routes](https://github.com/MTMT0111/rover-clearance/blob/main/docs/gazebo.svg) · [中文](https://github.com/MTMT0111/rover-clearance/blob/main/README.zh-CN.md) |
+| [Nav2 Run Bench](https://github.com/MTMT0111/nav2-run-bench) | In a separate fixed-alignment comparison, tightening XY tolerance added 1.9–2.6 s across six paired drives. | [Trajectories](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/docs/gazebo.svg) · [中文](https://github.com/MTMT0111/nav2-run-bench/blob/main/README.zh-CN.md) |
+
+### More robotics projects
+
 - [LCOS-R](https://github.com/MTMT0111/lcosr-lunar-construction-system) · Two insertion stages send the same rover to the same place. A [ROS test](https://github.com/MTMT0111/lcosr-lunar-construction-system/blob/main/tests/ros_mission_smoke.py) checks that an old arrival report cannot advance the next stage. [中文笔记](https://github.com/MTMT0111/lcosr-lunar-construction-system/blob/main/docs/mission.md)
 - [ros-trace-check](https://github.com/MTMT0111/ros-trace-check) · In a [synthetic example](https://github.com/MTMT0111/ros-trace-check/blob/main/examples/lookahead.svg), all ten scans match within 25 ms if later timestamps count. Requiring a current or earlier timestamp leaves zero matches. [中文指南](https://github.com/MTMT0111/ros-trace-check/blob/main/README.zh-CN.md)
 
