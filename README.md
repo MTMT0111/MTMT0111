@@ -14,6 +14,8 @@ I'm an applied mathematics undergraduate working on mobile robots and interactiv
 
 | Project | What the data shows | Try it |
 | --- | --- | --- |
+| [SLAM Map Diff](https://github.com/MTMT0111/slam-map-diff) | The known area grew by 7.25 m² on a Gazebo circuit. In a separate check, a threshold change relabeled 6,973 cells without changing a pixel. | [Maps](https://github.com/MTMT0111/slam-map-diff/blob/main/docs/online.svg) · [中文](https://github.com/MTMT0111/slam-map-diff/blob/main/README.zh-CN.md) |
+| [Odom Drift Lab](https://github.com/MTMT0111/odom-drift-lab) | Fitting every increment raised circuit endpoint error from 2.36 m to 7.96 m. On a fresh route, steady fitting and nominal geometry both gave 1.48 m. | [Drift](https://github.com/MTMT0111/odom-drift-lab/blob/main/docs/drift.svg) · [中文](https://github.com/MTMT0111/odom-drift-lab/blob/main/README.zh-CN.md) |
 | [Rover Clearance](https://github.com/MTMT0111/rover-clearance) | Earlier braking kept a 12.05 cm gap but stopped short. Only the detour reached inspection and maintained the 10 cm margin. | [Three Gazebo routes](https://github.com/MTMT0111/rover-clearance/blob/main/docs/gazebo.svg) · [中文](https://github.com/MTMT0111/rover-clearance/blob/main/README.zh-CN.md) |
 | [Nav2 Run Bench](https://github.com/MTMT0111/nav2-run-bench) | In a separate fixed-alignment comparison, tightening XY tolerance added 1.9–2.6 s across six paired drives. | [Trajectories](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/docs/gazebo.svg) · [中文](https://github.com/MTMT0111/nav2-run-bench/blob/main/README.zh-CN.md) |
 
