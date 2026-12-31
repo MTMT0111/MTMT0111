@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+from itertools import product
 from pathlib import Path
 from statistics import median
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
@@ -46,14 +47,37 @@ def load_data(root=ROOT):
         folder = root/MAP/'experiments/field_logs/pairs'/row['seed']/row['strategy']
         row['grids'] = [snapshot(folder/f'stop{i}.pgm', int(row[key]))
                         for i, key in enumerate(('known_start', 'known_mid', 'known_end'))]
-    return dict(fleet=fleet, filters=filters, maps=maps)
+    timed = records(root/MAP/'docs/timed.csv',
+                    'seed policy measured_m net_known_m2 m2_per_m known_start known_end duration_s')
+    factors = records(root/FLEET/'docs/factors.csv',
+                      'world_seed policy elapsed_s min_body_gap_m R3_blocked_s')
+    switchback = records(root/FILTER/'docs/switchback.csv',
+                         'seed profile method drop_start_s post_position_rmse_m recovery_s vetoed')
+    seeds = ('42', '314', '2026')
+    for table, axes in [
+        (timed, dict(seed=seeds, policy=('frontier', 'random'))),
+        (factors, dict(world_seed=seeds, policy=('local', 'delay', 'offset', 'stress'))),
+        (switchback, dict(seed=('701', '702', '703'), drop_start_s=('10', '20', '30'),
+                          profile=('clean', 'early_burst', 'long_burst'),
+                          method=('imu_resume', 'compass', 'confirmed', 'independent', 'shared')))
+    ]:
+        observed = [tuple(row[k] for k in axes) for row in table]
+        if sorted(observed) != sorted(product(*axes.values())):
+            raise ValueError(f'Incomplete or duplicated conditions for {list(axes)}')
+    for row in timed:
+        folder = root/MAP/'experiments/field_logs/corridors'/row['seed']/row['policy']
+        row['grids'] = [snapshot(folder/name, int(row[key]))
+                        for name, key in [('stop0.pgm', 'known_start'), ('final.pgm', 'known_end')]]
+    return dict(fleet=fleet, filters=filters, maps=maps, timed=timed,
+                factors=factors, switchback=switchback)
 
 
 def build(data):
     data = json.dumps(data,
                       allow_nan=False, separators=(',', ':')).replace('<', r'\u003c')
     template = (HERE/'panel.html').read_text(encoding='utf8')
-    return template.replace('__DATA__', data).encode('utf8')
+    views = (HERE/'followup.js').read_text(encoding='utf8')
+    return template.replace('__FOLLOWUP__', views).replace('__DATA__', data).encode('utf8')
 
 
 def cover(data):
@@ -61,7 +85,7 @@ def cover(data):
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1200" height="394" '
            'viewBox="0 0 1200 394" font-family="Arial, sans-serif">',
            '<title>Three questions about mobile robots</title>',
-           '<desc>Map gains, fleet completion times and recovery counts for faulty compass observations.</desc>']
+           '<desc>Map gain after a minute, closest body gap and sustained recoveries on the switchback.</desc>']
     ink, slate, green, blue = '#12343e', '#45616e', '#007365', '#496393'
 
     def box(x, y, w, h, color, radius=0):
@@ -75,23 +99,25 @@ def cover(data):
     box(0, 0, 1200, 70, ink)
     text(28, 45, 'Robotics notebook', 29, '#ffffff', True)
     text(1170, 43, 'ROS 2 HUMBLE   /   GAZEBO   /   PYTHON', 16, '#a2edda', True, 'end')
-    maps = {(r['seed'], r['strategy']): float(r['m2_per_m']) for r in data['maps']}
-    gain = median(maps[s, 'gain']-maps[s, 'distance'] for s in ('42', '314', '2026'))
-    fleet = {r['policy']: float(r['elapsed_s']) for r in data['fleet'] if r['seed'] == '63'}
-    counts = [sum(bool(r['recovery_s']) for r in data['filters']
-                  if r['profile'] == 'early_burst' and r['method'] == method)
-              for method in ('compass', 'confirmed')]
+    seeds = ('42', '314', '2026')
+    maps = {(r['seed'], r['policy']): float(r['net_known_m2']) for r in data['timed']}
+    gains = [maps[s, 'frontier']-maps[s, 'random'] for s in seeds]
+    gaps = {r['policy']: float(r['min_body_gap_m'])*1000
+            for r in data['factors'] if r['world_seed'] == '42'}
+    counts = [sum(bool(r['recovery_s']) for r in data['switchback']
+                  if r['profile'] == 'long_burst' and r['method'] == method)
+              for method in ('confirmed', 'independent', 'shared')]
     panels = [
-        ('01    EXPLORATION', 'Map gain per metre', f'+{gain:.2f} m²/m',
-         'Median paired gain over 3 seeds', [str(s) for s in ('42', '314', '2026')],
-         [(maps[s, 'distance'], maps[s, 'gain']) for s in ('42', '314', '2026')], 1.8,
-         'Heading', 'Frontier'),
-        ('02    COORDINATION', 'Fleet finish · layout 63', f"{fleet['barrier']-fleet['local']:.2f} s saved",
-         'Three robots on the same paths', ['All stop', 'Local'],
-         [(fleet['barrier'],), (fleet['local'],)], 100, 'Every step', 'At conflicts'),
-        ('03    SENSOR FUSION', 'Sustained recovery', f'{counts[0]} → {counts[1]} of 12',
-         'First three compass readings faulty', ['Raw', 'Confirm'],
-         [(counts[0],), (counts[1],)], 12, 'Raw', '4 readings')]
+        ('01    EXPLORATION', 'New area in 60 seconds', f'{sum(g>0 for g in gains)}/3 frontier wins',
+         f'Median paired gain {median(gains):+.2f} m²', seeds,
+         [(maps[s, 'random'], maps[s, 'frontier']) for s in seeds], 6,
+         'Random goal', 'Frontier'),
+        ('02    COORDINATION', 'Closest body gap', f"{gaps['local']-gaps['offset']:.2f} mm less",
+         'Layout 63 with a 4 mm position shift', ['Base', 'Shifted'],
+         [(gaps['local'],), (gaps['offset'],)], 110, 'No shift', '4 mm shift'),
+        ('03    SENSOR FUSION', 'Sustained recovery', f'{counts[0]} → {counts[1]} of 9',
+         'Five faulty readings after a gyro gap', ['Confirm', 'Veto'],
+         [(counts[0],), (counts[1],)], 9, '4 readings', '2nd heading')]
     for i, (tag, name, metric, desc, labels, values, limit, first, second) in enumerate(panels):
         x = 26+394*i
         if i:
@@ -109,7 +135,7 @@ def cover(data):
             else:
                 box(x+81, y-9, 171, 14, '#dfe7e5', 3)
                 box(x+81, y-9, row[0]/limit*171, 14, (blue, green)[j], 3)
-                text(x+344, y+5, f'{row[0]:.2f} s' if i==1 else f'{row[0]}/12', 17, ink, True, 'end')
+                text(x+344, y+5, f'{row[0]:.1f} mm' if i==1 else f'{row[0]}/9', 17, ink, True, 'end')
         for k, label in enumerate((first, second)):
             box(x+169*k, 353, 13, 13, (blue, green)[k], 3)
             text(x+20+169*k, 366, label, 16, slate)
@@ -136,7 +162,7 @@ if __name__ == '__main__':
         with ZipFile(archive) as z:
             if z.namelist() != ['robotics.html'] or z.read('robotics.html') != page:
                 raise SystemExit('The downloadable demo differs from its sources')
-        print('Verified all 495 rows and 18 snapshots in the offline demo')
+        print('Verified all 648 rows and 30 snapshots in the offline demo')
     elif not args.html:
         preview.write_bytes(visual)
         with ZipFile(archive, 'w') as z:

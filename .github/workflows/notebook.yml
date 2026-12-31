@@ -15,19 +15,19 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: MTMT0111/ros2-turtlebot3-autonomous-robot
-          ref: bf464c57f292fd9303783338d18403b275deba43
+          ref: 5fc96d3df403c7fb94126be33f4030d6855dfb0a
           path: sources/ros2-turtlebot3-autonomous-robot
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: MTMT0111/multi-robot-task-allocation
-          ref: a0788c3f037f449a58812a33f86886902edd6faa
+          ref: ea73e99d3ce42f729679ce33e6a9d6244665a546
           path: sources/multi-robot-task-allocation
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           repository: MTMT0111/robot-sensor-fusion
-          ref: f9f2790552b9f05f1fd7b424fe54919078b3b91a
+          ref: 68986a5942014c72804c4e76e8a52704b4eb65b2
           path: sources/robot-sensor-fusion
           persist-credentials: false
       - name: Compare figure and offline HTML with the three pinned datasets

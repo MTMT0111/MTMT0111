@@ -4,19 +4,19 @@ I'm an applied mathematics undergraduate working on mobile robots and interactiv
 
 ## Robotics · ROS 2
 
-I test how a robot chooses where to go, when to wait and which sensors to trust. These experiments use ROS 2 Humble and Gazebo, with Python checks for the recorded data.
+I use ROS 2 Humble, Gazebo and Python to test how robots explore, share space and recover from bad measurements. My notebook pairs each first result with a follow-up that tests where it breaks down.
 
-**[Download the interactive notebook · English / 中文](https://github.com/MTMT0111/MTMT0111/raw/main/lab/robotics.zip)** · [Rebuild from source](https://github.com/MTMT0111/MTMT0111/tree/main/lab)
+**[Download the robotics notebook · English / 中文](https://github.com/MTMT0111/MTMT0111/raw/main/lab/robotics.zip)** · [Rebuild from source](https://github.com/MTMT0111/MTMT0111/tree/main/lab) · [Automated checks](https://github.com/MTMT0111/MTMT0111/actions/workflows/notebook.yml)
 
-[![Three comparisons of map gain, fleet completion time and compass recovery](https://raw.githubusercontent.com/MTMT0111/MTMT0111/main/lab/cover.svg)](https://github.com/MTMT0111/MTMT0111/tree/main/lab)
+[![Frontier exploration wins two of three pairs. A steering offset narrows the gap by 5.48 mm. An independent heading improves sustained recovery from three to nine windows.](https://raw.githubusercontent.com/MTMT0111/MTMT0111/main/lab/cover.svg)](https://github.com/MTMT0111/MTMT0111/tree/main/lab)
 
-Unzip and open `robotics.html` in a browser. Change the map seed, compare three coordination rules or test how many consecutive faulty compass readings a filter can tolerate.
+Unzip and open `robotics.html` offline. Start with **seed 2026**. The robot that mapped more per metre covered less new area in one minute. Switch to **First study** to compare the original distance-matched experiment.
 
-| Featured experiment | What changed | Replay |
+| Project | What the follow-up revealed | Interactive replay |
 | --- | --- | --- |
-| [TurtleBot3 · live exploration](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot) | Choosing viewpoints by visible frontier cells added more known area per metre in all three pairs. It took longer in two. | [Six drives](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/raw/main/docs/live-player.zip) · [中文](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/PORTFOLIO.md) |
-| [Multi-robot Task Allocation](https://github.com/MTMT0111/multi-robot-task-allocation) | Waiting only at conflicts saved 14.10–19.58 s in three layouts. On layout 63 the closest body gap fell from 26.56 to 10.38 cm. | [Nine drives](https://github.com/MTMT0111/multi-robot-task-allocation/raw/main/docs/fleet-player.zip) · [中文](https://github.com/MTMT0111/multi-robot-task-allocation/blob/main/README.zh-CN.md) |
-| [Robot Sensor Fusion](https://github.com/MTMT0111/robot-sensor-fusion) | With three faulty readings at startup after a gyro outage, requiring four consistent readings led to sustained recovery in 11 of 12 replays. With five faulty readings, none met that criterion. | [Fault conditions](https://github.com/MTMT0111/robot-sensor-fusion/blob/main/docs/faults.svg) · [中文](https://github.com/MTMT0111/robot-sensor-fusion/blob/main/README.zh-CN.md) |
+| [TurtleBot3 · live exploration](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot) | In a second world, frontier selection gained more area than random reachable goals in 2 of 3 pairs. In the loss, it spent 46.60 of 60 seconds commanding turns in place. | [Six drives](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/raw/main/docs/timed-player.zip) · [中文](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/PORTFOLIO.md) |
+| [Multi-robot Task Allocation](https://github.com/MTMT0111/multi-robot-task-allocation) | On layout 63, a 4 mm steering position offset cut minimum clearance by 5.484 mm. Delayed notifications added 0.16 s of waiting for one robot. Twelve runs produced four distinct traces. | [Four conditions](https://github.com/MTMT0111/multi-robot-task-allocation/raw/main/docs/factors.zip) · [中文](https://github.com/MTMT0111/multi-robot-task-allocation/blob/main/README.zh-CN.md) |
+| [Robot Sensor Fusion](https://github.com/MTMT0111/robot-sensor-fusion) | After five bad headings, sustained recovery rose from 3/9 to 9/9 with an independent simulated reference. It fell back to 3/9 when both headings shared the fault. All nine windows reuse one route. | [Inspect each reading](https://github.com/MTMT0111/robot-sensor-fusion/raw/main/docs/switchback-player.zip) · [中文](https://github.com/MTMT0111/robot-sensor-fusion/blob/main/README.zh-CN.md) |
 
 ### Tools and validation
 

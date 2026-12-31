@@ -8,14 +8,15 @@
 :root{color-scheme:light;--ink:#102f39;--teal:#006f65;--sky:#375cac;--rule:#cfdbdb;--paper:#fafbf9;--dim:#4c656b}
 *{box-sizing:border-box}body{margin:0;background:#eef2ee;color:var(--ink);font:16px/1.47 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main,header{max-width:1100px;margin:auto;padding:0 24px}header,.line,.flex,nav,.buttons,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.line,header,footer{justify-content:space-between}header{padding-top:26px;padding-bottom:20px}.mark{display:flex;align-items:center;gap:10px;font:600 14px ui-monospace,monospace;letter-spacing:.06em}.mark svg{width:32px;height:32px}button,select{font:inherit;cursor:pointer;background:transparent;color:inherit;border:1px solid #b6c9c6;border-radius:7px;font-weight:600;font-size:14px;padding:9px 15px}button:hover,select:hover{background:#dceae7}button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}button:focus-visible,select:focus-visible{outline:3px solid #d38c42;outline-offset:3px}nav{padding-bottom:18px;border-bottom:1px solid #c5d4d0;gap:8px}nav button{border-radius:30px;padding:11px 19px}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,43px);line-height:1.17;letter-spacing:-.03em;font-weight:680;margin:10px 0 12px;max-width:990px}h2{font-size:20px}p{color:var(--dim)}.intro{margin:30px 0 24px}.tag,small{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.065em;color:var(--teal);text-transform:uppercase}.buttons{gap:5px}.controls{margin-bottom:12px}.panel{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:22px}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.plot{height:228px;display:grid;place-items:center;margin:12px 0 16px;background:#dce5e6;border-radius:7px;overflow:hidden}canvas{image-rendering:pixelated;max-height:100%;max-width:100%;display:block}.stat{font-size:27px;font-weight:700;line-height:1.32;letter-spacing:-.03em}.sub{font-size:14px;color:var(--dim)}.stats{display:flex;gap:22px;justify-content:space-between;flex-wrap:wrap}.stats>div{min-width:68px}.legend{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0 0}.legend span:before{content:"";display:inline-block;background:var(--sw);border:1px solid #b4c5c4;width:10px;height:10px;border-radius:2px;margin-right:6px}.call{margin:16px 0 0;color:#effdfa;background:var(--ink);padding:18px 22px;border-radius:12px;line-height:1.6}.call b{color:#9de8cd}.note{font-size:14px;margin-top:13px}.barrow{display:grid;grid-template-columns:185px 1fr 125px 136px;align-items:center;gap:16px;padding:17px 0;border-top:1px solid var(--rule)}.barrow:first-child{border:0;padding-top:0}.barrow:last-child{padding-bottom:0}.barrow b{font-size:16px}.rail{display:flex;gap:16px;align-items:center}.track{flex:1;position:relative;height:18px;background:#e6ebec;border-radius:3px}.track i{display:block;height:100%;border-radius:3px;background:var(--teal)}.rail strong{min-width:88px;text-align:right}.right{text-align:right}.tablelabel{font-size:13px;font-weight:600;color:var(--dim);text-transform:uppercase}.smallcol{display:none}footer{margin:22px auto 35px;border-top:1px solid var(--rule);padding-top:16px}a{font-weight:650;color:var(--teal);text-decoration:underline;text-underline-offset:4px;font-size:14px}.marker{height:9px;width:9px;display:inline-block;background:var(--sw);border-radius:50%;margin-right:9px}label{font-size:14px;font-weight:600}label select{margin-left:8px;max-width:100%}
 @media(max-width:760px){main,header{padding-left:15px;padding-right:15px}header{padding-top:17px;padding-bottom:14px}nav{gap:5px}nav button{padding:9px;font-size:13px}h1{letter-spacing:-.02em}.intro{margin:20px 0}.panel{padding:14px}.cards{grid-template-columns:1fr}.plot{height:184px}.barrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:14px 0}.tablelabel{display:none}.barrow>b,.rail{grid-column:1/-1}.smallcol{display:block;font-size:12px;color:var(--dim);font-weight:500}.right{text-align:left}.stat{font-size:22px}.buttons button{padding:8px 11px}.stats{gap:8px}.sub,.note{font-size:13px}.call{padding:15px;line-height:1.55}.mark{font-size:12px}.controls{gap:10px}select{max-width:100%;padding:8px}label{max-width:100%}label select{margin:4px 0 0;display:block}.barrow:nth-child(2){border:0;padding-top:0}}
+nav{justify-content:space-between}#round button{padding:8px 13px;border-radius:6px}#round button[aria-pressed=true]{background:var(--teal);border-color:var(--teal)}
 </style>
 <header><div class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#10343c"/><path d="M8 23L8 14L16 8L24 15L24 23" fill="none" stroke="#91dfbf" stroke-width="2.3"/><circle cx="8" cy="23" r="3" fill="white"/><circle cx="24" cy="23" r="3" fill="#91dfbf"/><circle cx="16" cy="8" r="3" fill="white"/></svg>MTMT0111 / ROBOTICS</div><button id="language">中文</button></header>
 <main>
-<nav id="nav"></nav><section id="title" class="intro"></section><div id="controls" class="line controls"></div><section id="results" aria-live="polite"></section><footer id="links"></footer>
+<nav><div id="nav" class="buttons"></div><div id="round" class="buttons"></div></nav><section id="title" class="intro"></section><div id="controls" class="line controls"></div><section id="results" aria-live="polite"></section><footer id="links"></footer>
 </main>
 <script>
 'use strict';
-const {maps,fleet,filters}=__DATA__;
+const {maps,fleet,filters,timed,factors,switchback}=__DATA__;
 const $=id=>document.getElementById(id);
 let zh=navigator.language.startsWith('zh'), tab=0, layout='63',seed='314',stop=2,fault='early_burst',route='all';
 const t=(en,cn)=>zh?cn:en, num=(v,n=2)=>Number(v).toFixed(n);
@@ -49,28 +50,30 @@ function mapView(){
   group('seeds',['42','314','2026'].map(s=>[s,t('Seed ','种子 ')+s]),seed,x=>seed=x);
   group('stop',[t('Start','起点'),t('Stop 1','第一站'),t('Stop 2','第二站')].map((v,i)=>[i,v]),stop,x=>stop=x);
   const rows=['gain','distance'].map(strategy=>maps.find(m=>m.seed===seed&&m.strategy===strategy));
-  const stat=(n,label)=>'<div><div class="stat">'+n+'</div><span class="sub">'+label+'</span></div>';
-  const label=[t('Frontier visibility','前沿可见度选点'),t('Heading control','朝向对照组')];
-  $('results').innerHTML='<div class="cards">'+rows.map((r,i)=>{
-    let k=+r[['known_start','known_mid','known_end'][stop]];
-    return '<article class="panel"><div class="line"><h2><i class="marker" style="--sw:'+(i?'#375cac':'#007566')+'"></i>'+label[i]+'</h2><span class="sub">'+num(k*.0025)+' m² '+t('known','已知')+'</span></div><div class="plot"><canvas id="map'+i+'" aria-label="'+label[i]+'"></canvas></div><div class="stats">'+stat(num(r.m2_per_m,3),t('Full route · m²/m','全程 · m²/m'))+stat(num(r.measured_m)+' m',t('Measured travel','实测里程'))+stat(num(r.duration_s)+' s',t('Duration','耗时'))+'</div></article>';
-  }).join('')+'</div><div class="legend sub">'+['#fdfdfb','#193843','#dce5e6'].map((v,i)=>'<span style="--sw:'+v+'">'+[t('Free','空闲'),t('Occupied','占用'),t('Unknown','未知')][i]+'</span>').join('')+'</div>';
-  const boxes=rows.map((r,i)=>$('map'+i).parentElement);
-  const scale=.90*Math.min(...rows.flatMap((r,i)=>[boxes[i].clientWidth/r.grids[stop][0],boxes[i].clientHeight/r.grids[stop][1]]));
-  rows.forEach((r,i)=>{
-    const [w,h,pixels]=r.grids[stop], c=$('map'+i);c.width=w;c.height=h;c.style.width=(w*scale)+'px';c.style.height=(h*scale)+'px';
-    const g=c.getContext('2d');const colors={' ':'#fdfdfb','#':'#193843','.':'#dce5e6'};
-    for(let j=0;j<pixels.length;j++){g.fillStyle=colors[pixels[j]];g.fillRect(j%w,Math.floor(j/w),1,1)}
-  });
+  mapCards(rows,[t('Frontier visibility','前沿可见度选点'),t('Heading control','朝向对照组')],stop,false);
   const [a,b]=rows, diff=+a.m2_per_m-b.m2_per_m;
   note(t('Frontier advantage +','前沿选点每行驶一米多探明 ')+num(diff,3)+t(' m²/m.',' 平方米。'),t('Both planned routes cover ','两条路线的规划长度均为 ')+num(a.planned_m)+t(' m.',' 米。'),
     t('Maps show the selected stop in each drive’s own frame. Rate, distance and time cover both legs. The three pairs use one map and one heading rule. Initial maps and measured distances differ.','地图展示各自坐标系内所选站点的快照，效率、里程和耗时均为两段合计。三组共用同一场景和朝向规则，起始地图与实测里程存在差异。'));
   links('ros2-turtlebot3-autonomous-robot','live-pairs','live-player');
 }
+function mapCards(rows,label,frame,isTimed){
+  const stat=(n,label)=>'<div><div class="stat">'+n+'</div><span class="sub">'+label+'</span></div>';
+  $('results').innerHTML='<div class="cards">'+rows.map((r,i)=>{
+    let k=+r[(isTimed?['known_start','known_end']:['known_start','known_mid','known_end'])[frame]];
+    return '<article class="panel"><div class="line"><h2><i class="marker" style="--sw:'+(i?'#375cac':'#007566')+'"></i>'+label[i]+'</h2><span class="sub">'+num(k*.0025)+' m² '+t('known','已知')+'</span></div><div class="plot"><canvas id="map'+i+'" aria-label="'+label[i]+'"></canvas></div><div class="stats">'+(isTimed?stat(num(r.net_known_m2,4),t('Net gain · m²','全程净增 · m²')):stat(num(r.m2_per_m,3),t('Full route · m²/m','全程 · m²/m')))+stat(num(r.measured_m)+' m',t('Measured travel','实测里程'))+stat(num(r.duration_s)+' s',t('Duration','耗时'))+'</div></article>';
+  }).join('')+'</div><div class="legend sub">'+['#fdfdfb','#193843','#dce5e6'].map((v,i)=>'<span style="--sw:'+v+'">'+[t('Free','空闲'),t('Occupied','占用'),t('Unknown','未知')][i]+'</span>').join('')+'</div>';
+  const boxes=rows.map((r,i)=>$('map'+i).parentElement);
+  const scale=.90*Math.min(...rows.flatMap((r,i)=>[boxes[i].clientWidth/r.grids[frame][0],boxes[i].clientHeight/r.grids[frame][1]]));
+  rows.forEach((r,i)=>{
+    const [w,h,pixels]=r.grids[frame], c=$('map'+i);c.width=w;c.height=h;c.style.width=(w*scale)+'px';c.style.height=(h*scale)+'px';
+    const g=c.getContext('2d');const colors={' ':'#fdfdfb','#':'#193843','.':'#dce5e6'};
+    for(let j=0;j<pixels.length;j++){g.fillStyle=colors[pixels[j]];g.fillRect(j%w,Math.floor(j/w),1,1)}
+  });
+}
 function bars(rows,cols,unit,scale){
   const max=scale||Math.max(...rows.map(row=>row[1]));
   $('results').innerHTML='<div class="panel"><div class="barrow tablelabel">'+cols.map((x,i)=>'<span class="'+(i>1?'right':'')+'">'+x+'</span>').join('')+'</div>'+
-  rows.map(([name,value,side,end,color])=>'<div class="barrow"><b>'+name+'<span class="smallcol">'+cols[1]+'</span></b><div class="rail"><div class="track"><i style="width:'+100*value/max+'%;background:'+color+'"></i></div><strong>'+num(value,unit==='m'?3:2)+' '+unit+'</strong></div><div class="right"><span class="smallcol">'+cols[2]+'</span>'+side+'</div><div class="right"><span class="smallcol">'+cols[3]+'</span>'+end+'</div></div>').join('')+'</div>';
+  rows.map(([name,value,side,end,color])=>'<div class="barrow"><b>'+name+'<span class="smallcol">'+cols[1]+'</span></b><div class="rail"><div class="track"><i style="width:'+100*value/max+'%;background:'+color+'"></i></div><strong>'+num(value,unit==='s'?2:3)+' '+unit+'</strong></div><div class="right"><span class="smallcol">'+cols[2]+'</span>'+side+'</div><div class="right"><span class="smallcol">'+cols[3]+'</span>'+end+'</div></div>').join('')+'</div>';
 }
 function fleetView(){
   title('02 / COORDINATION · GAZEBO',t('How much time does coordination cost?','每走一格都等齐三台车，要多花多久？'),
@@ -105,11 +108,13 @@ function faultView(){
    t('Each drive is replayed with three different outage windows. Calibration uses eight startup observations. The five methods share the same data. The 480 rows come from four drives.','每次行驶分别使用三个不同的断流窗口回放。标定使用启动时的八次读数。五种方法共享同一份输入，480 行数据来自四次行驶。'));
   links('robot-sensor-fusion','faults',null);
 }
+__FOLLOWUP__
 function draw(){
   document.documentElement.lang=zh?'zh-CN':'en';$('language').textContent=zh?'English':'中文';
-  for(const id of ['nav','results','controls'])$(id).replaceChildren();
+  for(const id of ['nav','round','results','controls'])$(id).replaceChildren();
   buttons($('nav'),[[0,t('01  Mapping','01  建图')],[1,t('02  Fleet','02  协同')],[2,t('03  Sensor fusion','03  融合')]],tab,v=>tab=v);
-  [mapView,fleetView,faultView][tab]();
+  buttons($('round'),[[0,t('First study','首轮实验')],[1,t('Follow-up','复测')]],round,v=>round=v);
+  (round?[timedView,factorView,switchView]:[mapView,fleetView,faultView])[tab]();
 }
 $('language').onclick=()=>{zh=!zh;draw()};
 let size=innerWidth;
