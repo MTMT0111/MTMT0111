@@ -1,22 +1,28 @@
 # Hi, I'm Charles 👋
 
-I'm an applied mathematics undergraduate working on mobile robots and interactive software. I use small, repeatable experiments to find out where a robot's decisions can go wrong.
+I'm an applied mathematics undergraduate working on mobile robots and interactive software.
 
 ## Robotics · ROS 2
 
-**Can the robot choose what to explore next?** In a [TurtleBot3 Gazebo drive](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/actions/runs/52589247112), my planner picked two viewpoints from live SLAM grids. The next snapshots showed 13 of 13 and then 19 of 19 targeted unknown cells as free. Known area grew by 6.20 m² across both legs.
+I test how a robot chooses where to go, when to wait and which sensors to trust. These experiments use ROS 2 Humble and Gazebo, with Python checks for the recorded data.
 
-[![Three SLAM snapshots with the two planned routes and targeted frontier cells](https://raw.githubusercontent.com/MTMT0111/ros2-turtlebot3-autonomous-robot/main/docs/exploration.svg)](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/tree/main/experiments/field_logs/online)
+**[Download the interactive notebook · English / 中文](https://github.com/MTMT0111/MTMT0111/raw/main/lab/robotics.zip)** · [Rebuild from source](https://github.com/MTMT0111/MTMT0111/tree/main/lab)
 
-[Planner and replay](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/tree/main/experiments/field_logs) · [中文实验笔记](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/PORTFOLIO.md)
+[![Three comparisons of map gain, fleet completion time and compass recovery](https://raw.githubusercontent.com/MTMT0111/MTMT0111/main/lab/cover.svg)](https://github.com/MTMT0111/MTMT0111/tree/main/lab)
 
-### Replay the experiments in Python
+Unzip and open `robotics.html` in a browser. Change the map seed, compare three coordination rules or test how many consecutive faulty compass readings a filter can tolerate.
+
+| Featured experiment | What changed | Replay |
+| --- | --- | --- |
+| [TurtleBot3 · live exploration](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot) | Choosing viewpoints by visible frontier cells added more known area per metre in all three pairs. It took longer in two. | [Six drives](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/raw/main/docs/live-player.zip) · [中文](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/PORTFOLIO.md) |
+| [Multi-robot Task Allocation](https://github.com/MTMT0111/multi-robot-task-allocation) | Waiting only at conflicts saved 14.10–19.58 s in three layouts. On layout 63 the closest body gap fell from 26.56 to 10.38 cm. | [Nine drives](https://github.com/MTMT0111/multi-robot-task-allocation/raw/main/docs/fleet-player.zip) · [中文](https://github.com/MTMT0111/multi-robot-task-allocation/blob/main/README.zh-CN.md) |
+| [Robot Sensor Fusion](https://github.com/MTMT0111/robot-sensor-fusion) | With three faulty readings at startup after a gyro outage, requiring four consistent readings led to sustained recovery in 11 of 12 replays. With five faulty readings, none met that criterion. | [Fault conditions](https://github.com/MTMT0111/robot-sensor-fusion/blob/main/docs/faults.svg) · [中文](https://github.com/MTMT0111/robot-sensor-fusion/blob/main/README.zh-CN.md) |
+
+### Tools and validation
 
 | Project | What the data shows | Try it |
 | --- | --- | --- |
-| [Multi-robot Task Allocation](https://github.com/MTMT0111/multi-robot-task-allocation) | Departure timing worked for 97 of 100 layouts. I replanned the other three and drove three robots together in Gazebo. The smallest body gap was 9.99 cm. | [Trajectories](https://github.com/MTMT0111/multi-robot-task-allocation/blob/main/docs/fleet.svg) · [Offline player](https://github.com/MTMT0111/multi-robot-task-allocation/raw/main/docs/fleet-player.zip) · [中文](https://github.com/MTMT0111/multi-robot-task-allocation/blob/main/README.zh-CN.md) |
-| [Robot Sensor Fusion](https://github.com/MTMT0111/robot-sensor-fusion) | Adding a synthetic compass lowered median position RMSE after a gyro outage from 1.03 m to 0.29 m across 12 paired replays. | [Heading recovery](https://github.com/MTMT0111/robot-sensor-fusion/blob/main/docs/heading.svg) · [中文](https://github.com/MTMT0111/robot-sensor-fusion/blob/main/README.zh-CN.md) |
-| [TurtleBot3](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot) | Nav2 reported success in 18 Gazebo drives. Of the 12 using AMCL localization, eight ended more than 3 cm from the target. | [Endpoints](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/docs/endpoint-errors.svg) · [Raw poses](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/tree/main/experiments/gazebo/captures) |
+| [TurtleBot3 · navigation](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot) | Nav2 reported success in 18 Gazebo drives. Of the 12 using AMCL localization, eight ended more than 3 cm from the target. | [Endpoints](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/blob/main/docs/endpoint-errors.svg) · [Raw poses](https://github.com/MTMT0111/ros2-turtlebot3-autonomous-robot/tree/main/experiments/gazebo/captures) |
 | [SLAM Map Diff](https://github.com/MTMT0111/slam-map-diff) | The known area grew by 7.25 m² on a Gazebo circuit. In a separate check, a threshold change relabeled 6,973 cells without changing a pixel. | [Maps](https://github.com/MTMT0111/slam-map-diff/blob/main/docs/online.svg) · [中文](https://github.com/MTMT0111/slam-map-diff/blob/main/README.zh-CN.md) |
 | [Odom Drift Lab](https://github.com/MTMT0111/odom-drift-lab) | Fitting every increment raised circuit endpoint error from 2.36 m to 7.96 m. On a fresh route, steady fitting and nominal geometry both gave 1.48 m. | [Drift](https://github.com/MTMT0111/odom-drift-lab/blob/main/docs/drift.svg) · [中文](https://github.com/MTMT0111/odom-drift-lab/blob/main/README.zh-CN.md) |
 | [Rover Clearance](https://github.com/MTMT0111/rover-clearance) | Earlier braking kept a 12.05 cm gap but stopped short. Only the detour reached inspection and maintained the 10 cm margin. | [Three Gazebo routes](https://github.com/MTMT0111/rover-clearance/blob/main/docs/gazebo.svg) · [中文](https://github.com/MTMT0111/rover-clearance/blob/main/README.zh-CN.md) |

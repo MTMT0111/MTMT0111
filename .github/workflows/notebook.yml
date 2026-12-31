@@ -1,0 +1,34 @@
+name: Rebuild robotics notebook
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: MTMT0111/ros2-turtlebot3-autonomous-robot
+          ref: bf464c57f292fd9303783338d18403b275deba43
+          path: sources/ros2-turtlebot3-autonomous-robot
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: MTMT0111/multi-robot-task-allocation
+          ref: a0788c3f037f449a58812a33f86886902edd6faa
+          path: sources/multi-robot-task-allocation
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: MTMT0111/robot-sensor-fusion
+          ref: f9f2790552b9f05f1fd7b424fe54919078b3b91a
+          path: sources/robot-sensor-fusion
+          persist-credentials: false
+      - name: Compare figure and offline HTML with the three pinned datasets
+        run: python3 lab/build.py --root sources --check

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1200" height="394" viewBox="0 0 1200 394" font-family="Arial, sans-serif">
+<title>Three questions about mobile robots</title>
+<desc>Map gains, fleet completion times and recovery counts for faulty compass observations.</desc>
+<rect x="0" y="0" width="1200.00" height="394" rx="16" fill="#f1f5f2"/>
+<rect x="0" y="0" width="1200.00" height="70" rx="0" fill="#12343e"/>
+<text x="28" y="45" font-size="29" fill="#ffffff" text-anchor="start" font-weight="700">Robotics notebook</text>
+<text x="1170" y="43" font-size="16" fill="#a2edda" text-anchor="end" font-weight="700">ROS 2 HUMBLE   /   GAZEBO   /   PYTHON</text>
+<text x="26" y="111" font-size="16" fill="#007365" text-anchor="start" font-weight="700">01    EXPLORATION</text>
+<text x="26" y="148" font-size="24" fill="#12343e" text-anchor="start" font-weight="700">Map gain per metre</text>
+<text x="26" y="195" font-size="36" fill="#12343e" text-anchor="start" font-weight="700">+0.67 m²/m</text>
+<text x="26" y="223" font-size="17" fill="#45616e" text-anchor="start" font-weight="400">Median paired gain over 3 seeds</text>
+<text x="26" y="268" font-size="17" fill="#45616e" text-anchor="start" font-weight="400">42</text>
+<rect x="101" y="254" width="116.95" height="7" rx="2" fill="#496393"/>
+<rect x="101" y="264" width="173.29" height="7" rx="2" fill="#007365"/>
+<text x="26" y="298" font-size="17" fill="#45616e" text-anchor="start" font-weight="400">314</text>
+<rect x="101" y="284" width="97.48" height="7" rx="2" fill="#496393"/>
+<rect x="101" y="294" width="236.70" height="7" rx="2" fill="#007365"/>
+<text x="26" y="328" font-size="17" fill="#45616e" text-anchor="start" font-weight="400">2026</text>
+<rect x="101" y="314" width="149.34" height="7" rx="2" fill="#496393"/>
+<rect x="101" y="324" width="248.39" height="7" rx="2" fill="#007365"/>
+<rect x="26" y="353" width="13.00" height="13" rx="3" fill="#496393"/>
+<text x="46" y="366" font-size="16" fill="#45616e" text-anchor="start" font-weight="400">Heading</text>
+<rect x="195" y="353" width="13.00" height="13" rx="3" fill="#007365"/>
+<text x="215" y="366" font-size="16" fill="#45616e" text-anchor="start" font-weight="400">Frontier</text>
+<rect x="400" y="94" width="1.00" height="274" rx="0" fill="#c9d8d6"/>
+<text x="420" y="111" font-size="16" fill="#007365" text-anchor="start" font-weight="700">02    COORDINATION</text>
+<text x="420" y="148" font-size="24" fill="#12343e" text-anchor="start" font-weight="700">Fleet finish · layout 63</text>
+<text x="420" y="195" font-size="36" fill="#12343e" text-anchor="start" font-weight="700">14.10 s saved</text>
+<text x="420" y="223" font-size="17" fill="#45616e" text-anchor="start" font-weight="400">Three robots on the same paths</text>
+<text x="420" y="278" font-size="17" fill="#45616e" text-anchor="start" font-weight="400">All stop</text>
+<rect x="501" y="264" width="171.00" height="14" rx="3" fill="#dfe7e5"/>
+<rect x="501" y="264" width="166.86" height="14" rx="3" fill="#496393"/>
+<text x="764" y="278" font-size="17" fill="#12343e" text-anchor="end" font-weight="700">97.58 s</text>
+<text x="420" y="316" font-size="17" fill="#45616e" text-anchor="start" font-weight="400">Local</text>
+<rect x="501" y="302" width="171.00" height="14" rx="3" fill="#dfe7e5"/>
+<rect x="501" y="302" width="142.75" height="14" rx="3" fill="#007365"/>
+<text x="764" y="316" font-size="17" fill="#12343e" text-anchor="end" font-weight="700">83.48 s</text>
+<rect x="420" y="353" width="13.00" height="13" rx="3" fill="#496393"/>
+<text x="440" y="366" font-size="16" fill="#45616e" text-anchor="start" font-weight="400">Every step</text>
+<rect x="589" y="353" width="13.00" height="13" rx="3" fill="#007365"/>
+<text x="609" y="366" font-size="16" fill="#45616e" text-anchor="start" font-weight="400">At conflicts</text>
+<rect x="794" y="94" width="1.00" height="274" rx="0" fill="#c9d8d6"/>
+<text x="814" y="111" font-size="16" fill="#007365" text-anchor="start" font-weight="700">03    SENSOR FUSION</text>
+<text x="814" y="148" font-size="24" fill="#12343e" text-anchor="start" font-weight="700">Sustained recovery</text>
+<text x="814" y="195" font-size="36" fill="#12343e" text-anchor="start" font-weight="700">1 → 11 of 12</text>
+<text x="814" y="223" font-size="17" fill="#45616e" text-anchor="start" font-weight="400">First three compass readings faulty</text>
+<text x="814" y="278" font-size="17" fill="#45616e" text-anchor="start" font-weight="400">Raw</text>
+<rect x="895" y="264" width="171.00" height="14" rx="3" fill="#dfe7e5"/>
+<rect x="895" y="264" width="14.25" height="14" rx="3" fill="#496393"/>
+<text x="1158" y="278" font-size="17" fill="#12343e" text-anchor="end" font-weight="700">1/12</text>
+<text x="814" y="316" font-size="17" fill="#45616e" text-anchor="start" font-weight="400">Confirm</text>
+<rect x="895" y="302" width="171.00" height="14" rx="3" fill="#dfe7e5"/>
+<rect x="895" y="302" width="156.75" height="14" rx="3" fill="#007365"/>
+<text x="1158" y="316" font-size="17" fill="#12343e" text-anchor="end" font-weight="700">11/12</text>
+<rect x="814" y="353" width="13.00" height="13" rx="3" fill="#496393"/>
+<text x="834" y="366" font-size="16" fill="#45616e" text-anchor="start" font-weight="400">Raw</text>
+<rect x="983" y="353" width="13.00" height="13" rx="3" fill="#007365"/>
+<text x="1003" y="366" font-size="16" fill="#45616e" text-anchor="start" font-weight="400">4 readings</text>
+</svg>
